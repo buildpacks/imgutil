@@ -107,6 +107,24 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 				h.AssertEq(t, 1, len(index.Manifests[0].Annotations))
 				h.AssertEqAnnotation(t, index.Manifests[0], layout.ImageRefNameKey, "my-tag")
 			})
+
+			it("also saves the `io.containerd.image.name` annotation when it is set", func() {
+				image, err := sparse.NewImage(imagePath, testImage)
+				h.AssertNil(t, err)
+
+				h.AssertNil(t, image.AnnotateRefName("my-tag"))
+				h.AssertNil(t, image.SetAnnotations(map[string]string{
+					layout.ContainerdImageNameKey: "docker.io/some/repo:my-tag",
+				}))
+
+				h.AssertNil(t, image.Save())
+
+				index := h.ReadIndexManifest(t, imagePath)
+				h.AssertEq(t, len(index.Manifests), 1)
+				h.AssertEq(t, 2, len(index.Manifests[0].Annotations))
+				h.AssertEqAnnotation(t, index.Manifests[0], layout.ImageRefNameKey, "my-tag")
+				h.AssertEqAnnotation(t, index.Manifests[0], layout.ContainerdImageNameKey, "docker.io/some/repo:my-tag")
+			})
 		})
 
 		when("#MediaType", func() {
