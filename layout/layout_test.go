@@ -10,6 +10,9 @@ import (
 
 	"github.com/google/go-containerregistry/pkg/v1/types"
 
+	"github.com/google/go-containerregistry/pkg/v1/empty"
+	"github.com/google/go-containerregistry/pkg/v1/mutate"
+	"github.com/google/go-containerregistry/pkg/v1/random"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
 
 	"github.com/buildpacks/imgutil"
@@ -874,6 +877,66 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 							// check added layer history
 							addedLayerHistory := history[len(history)-2]
 							h.AssertEq(t, addedLayerHistory, v1.History{Created: v1.Time{Time: imgutil.NormalizedDateTime}})
+						})
+					})
+					when("the previous image's history does not line up with its layers", func() {
+						// writes a previous image straight to disk so that its config keeps the
+						// given history verbatim, the way an image pulled from a registry would
+						writePreviousImage := func(history []v1.History) (string, string) {
+							dir := filepath.Join(tmpDir, "previous-"+h.RandString(8))
+							previous, err := random.Image(1024, 2)
+							h.AssertNil(t, err)
+							config, err := previous.ConfigFile()
+							h.AssertNil(t, err)
+							config = config.DeepCopy()
+							config.History = history
+							previous, err = mutate.ConfigFile(previous, config)
+							h.AssertNil(t, err)
+							written, err := layout.Write(dir, empty.Index)
+							h.AssertNil(t, err)
+							h.AssertNil(t, written.AppendImage(previous))
+
+							layers, err := previous.Layers()
+							h.AssertNil(t, err)
+							diffID, err := layers[len(layers)-1].DiffID()
+							h.AssertNil(t, err)
+							return dir, diffID.String()
+						}
+
+						reuseLastLayer := func(previousPath, diffID string) v1.History {
+							img, err := layout.NewImage(
+								imagePath,
+								layout.FromBaseImagePath(fullBaseImagePath),
+								layout.WithPreviousImage(previousPath),
+								layout.WithHistory(),
+							)
+							h.AssertNil(t, err)
+							h.AssertNil(t, img.ReuseLayer(diffID))
+
+							history, err := img.History()
+							h.AssertNil(t, err)
+							return history[len(history)-1]
+						}
+
+						it("skips history entries for empty layers", func() {
+							previousPath, diffID := writePreviousImage([]v1.History{
+								{CreatedBy: "first layer"},
+								{CreatedBy: "ENV SOME_KEY=some-value", EmptyLayer: true},
+								{CreatedBy: "second layer"},
+							})
+
+							reused := reuseLastLayer(previousPath, diffID)
+							h.AssertEq(t, reused.CreatedBy, "second layer")
+							h.AssertEq(t, reused.EmptyLayer, false)
+						})
+
+						it("uses empty history when the previous image has none", func() {
+							// history is optional in the image config spec
+							previousPath, diffID := writePreviousImage(nil)
+
+							reused := reuseLastLayer(previousPath, diffID)
+							h.AssertEq(t, reused.CreatedBy, "")
+							h.AssertEq(t, reused.EmptyLayer, false)
 						})
 					})
 				})
