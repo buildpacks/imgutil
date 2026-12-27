@@ -51,7 +51,7 @@ func testNewIndex(t *testing.T, when spec.G, it spec.S) {
 
 	it.After(func() {
 		err = os.RemoveAll(xdgPath)
-		h.AssertNil(t, err)
+		h.AssertNilE(t, err)
 	})
 
 	when("#NewIndex", func() {
