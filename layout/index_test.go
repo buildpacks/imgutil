@@ -66,7 +66,7 @@ func testNewIndex(t *testing.T, when spec.G, it spec.S) {
 
 	it.After(func() {
 		err := os.RemoveAll(tempDir)
-		h.AssertNil(t, err)
+		h.AssertNilE(t, err)
 	})
 
 	when("#NewIndex", func() {
@@ -126,7 +126,7 @@ func testIndex(t *testing.T, when spec.G, it spec.S) {
 
 	it.After(func() {
 		err := os.RemoveAll(tmpDir)
-		h.AssertNil(t, err)
+		h.AssertNilE(t, err)
 	})
 
 	when("Getters", func() {

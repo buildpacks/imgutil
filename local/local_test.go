@@ -75,7 +75,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 
 				defer func() {
 					err = h.DockerRmi(dockerClient, img.Name())
-					h.AssertNil(t, err)
+					h.AssertNilE(t, err)
 				}()
 				inspect, err := dockerClient.ImageInspect(context.TODO(), img.Name())
 				h.AssertNil(t, err)
@@ -113,7 +113,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 
 				defer func() {
 					err = h.DockerRmi(dockerClient, img.Name())
-					h.AssertNil(t, err)
+					h.AssertNilE(t, err)
 				}()
 				inspect, err := dockerClient.ImageInspect(context.TODO(), img.Name())
 				h.AssertNil(t, err)
@@ -143,7 +143,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 					var repoName = newTestImageName()
 
 					it.After(func() {
-						h.AssertNil(t, h.DockerRmi(dockerClient, baseImageName))
+						h.AssertNilE(t, h.DockerRmi(dockerClient, baseImageName))
 					})
 
 					it("returns the local image", func() {
@@ -201,7 +201,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 						h.AssertNil(t, img.Save())
 						defer func() {
 							err = h.DockerRmi(dockerClient, img.Name())
-							h.AssertNil(t, err)
+							h.AssertNilE(t, err)
 						}()
 
 						imgOS, err := img.OS()
@@ -504,7 +504,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 				})
 
 				it.After(func() {
-					h.AssertNil(t, h.DockerRmi(dockerClient, baseImageName))
+					h.AssertNilE(t, h.DockerRmi(dockerClient, baseImageName))
 				})
 			})
 		})
@@ -524,7 +524,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns all the labels", func() {
@@ -548,7 +548,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns nil", func() {
@@ -587,7 +587,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns the label value", func() {
@@ -634,7 +634,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns the label value", func() {
@@ -681,7 +681,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns the WorkingDir value", func() {
@@ -735,7 +735,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns the entrypoint value", func() {
@@ -818,7 +818,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		})
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, baseImageName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, baseImageName))
 		})
 
 		it("returns an Docker Image ID type identifier", func() {
@@ -836,7 +836,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 
 		when("the image has been modified and saved", func() {
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns the new image ID", func() {
@@ -876,7 +876,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		)
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName, baseImageName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName, baseImageName))
 		})
 
 		when("base image has labels", func() {
@@ -944,7 +944,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		)
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName, baseImageName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName, baseImageName))
 		})
 
 		when("image exists", func() {
@@ -996,7 +996,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 
 		it.After(func() {
 			if !skipCleanup {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			}
 		})
 
@@ -1078,7 +1078,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		var repoName = newTestImageName()
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 		})
 
 		it("sets the environment", func() {
@@ -1101,7 +1101,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		var repoName = newTestImageName()
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 		})
 
 		it("sets the entrypoint", func() {
@@ -1124,7 +1124,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		var repoName = newTestImageName()
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 		})
 
 		it("sets the cmd", func() {
@@ -1147,7 +1147,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		var repoName = newTestImageName()
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 		})
 
 		it("allows noop sets for values that match the daemon", func() {
@@ -1173,7 +1173,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		var repoName = newTestImageName()
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 		})
 
 		it("sets the os.version/arch", func() {
@@ -1286,7 +1286,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName, oldBase, newBase))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName, oldBase, newBase))
 			})
 
 			it("switches the base", func() {
@@ -1372,7 +1372,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("returns the digest for the top layer (useful for rebasing)", func() {
@@ -1621,7 +1621,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			when("the layer exists", func() {
@@ -1722,9 +1722,9 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		})
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName, prevImageName))
-			h.AssertNil(t, os.RemoveAll(layer1Path))
-			h.AssertNil(t, os.RemoveAll(layer2Path))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName, prevImageName))
+			h.AssertNilE(t, os.RemoveAll(layer1Path))
+			h.AssertNilE(t, os.RemoveAll(layer2Path))
 		})
 
 		it("reuses a layer", func() {
@@ -1889,7 +1889,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 		})
 
 		it.After(func() {
-			h.AssertNil(t, h.DockerRmi(dockerClient, repoName, prevImageName))
+			h.AssertNilE(t, h.DockerRmi(dockerClient, repoName, prevImageName))
 		})
 
 		it("reuses a layer with history", func() {
@@ -1957,8 +1957,8 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 			})
 
 			it.After(func() {
-				h.AssertNil(t, os.Remove(tarPath))
-				h.AssertNil(t, h.DockerRmi(dockerClient, repoName))
+				h.AssertNilE(t, os.Remove(tarPath))
+				h.AssertNilE(t, h.DockerRmi(dockerClient, repoName))
 			})
 
 			it("saved image overrides image with new ID", func() {
@@ -2049,7 +2049,7 @@ func testImage(t *testing.T, when spec.G, it spec.S) {
 				)
 
 				it.After(func() {
-					h.AssertNil(t, h.DockerRmi(dockerClient, additionalRepoNames...))
+					h.AssertNilE(t, h.DockerRmi(dockerClient, additionalRepoNames...))
 				})
 
 				it("saves to multiple names", func() {
