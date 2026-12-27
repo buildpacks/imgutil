@@ -111,6 +111,15 @@ func AssertError(t *testing.T, actual error, expected string) {
 	}
 }
 
+// AssertNilE fails the test using t.Errorf without stopping execution if actual is not nil.
+func AssertNilE(t *testing.T, actual interface{}) {
+	t.Helper()
+	if actual != nil {
+		t.Errorf("Expected nil: %s", actual)
+	}
+}
+
+// AssertNil fails the test immediately using t.Fatalf if actual is not nil.
 func AssertNil(t *testing.T, actual interface{}) {
 	t.Helper()
 	if actual != nil {
