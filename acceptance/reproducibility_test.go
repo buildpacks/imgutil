@@ -93,8 +93,8 @@ func testReproducibility(t *testing.T, _ spec.G, it spec.S) {
 		// clean up any local images
 		h.DockerRmi(dockerClient, imageName1)
 		h.DockerRmi(dockerClient, imageName2)
-		h.AssertNil(t, os.Remove(layer1))
-		h.AssertNil(t, os.Remove(layer2))
+		h.AssertNilE(t, os.Remove(layer1))
+		h.AssertNilE(t, os.Remove(layer2))
 	})
 
 	it("remote/remote", func() {
